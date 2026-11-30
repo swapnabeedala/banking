@@ -1,3 +1,11 @@
-from django.shortcuts import render
+from rest_framework import viewsets
 
-# Create your views here.
+from .models import Beneficiary
+from .serializers import BeneficiarySerializer
+
+
+class BeneficiaryViewSet(viewsets.ModelViewSet):
+    queryset = Beneficiary.objects.select_related("customer").all()
+    serializer_class = BeneficiarySerializer
+    filterset_fields = ("customer", "is_active")
+    search_fields = ("name", "account_number", "bank_name", "nickname")
