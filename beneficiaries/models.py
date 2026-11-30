@@ -1,5 +1,7 @@
 from django.db import models
 from customers.models import Customer
+#creating models
+
 
 
 class Beneficiary(models.Model):
